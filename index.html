@@ -222,6 +222,7 @@ body.nocons nav.tabs{grid-template-columns:1fr 1fr}body.nocons nav.tabs button[d
 .fb ul{margin:0;padding-left:18px;color:var(--soft)}.fb li{margin-bottom:6px}
 .fb .stats{margin:0 0 6px}.fb .place{background:var(--card2)}
 .dnav{padding:8px 18px 18px}
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px 0}.wx span{font-size:13px;font-weight:700;color:var(--acc);margin-right:2px}.wx a{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#081a30 url(icon-512.png) center/cover}
 #lock::before{content:"";position:absolute;inset:0;background:rgba(8,26,48,.72)}
@@ -239,7 +240,7 @@ body.nocons nav.tabs{grid-template-columns:1fr 1fr}body.nocons nav.tabs button[d
 <div id="lock"><form id="lockf"><h1>Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='DTSNn6Wr+YTUkyoA7jiLAA==',I='qUzpR53JwRmBf/hv',IT=600000,BIN='app-eaf68eb826.bin';
+const S='vY2FXN+KnlOwh/2uagOA5g==',I='VB0PhTNRGHqbpDFe',IT=600000,BIN='app-bfdb9da765.bin';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   const ct=await (await fetch(BIN,{cache:'no-cache'}).catch(()=>caches.match(BIN))).arrayBuffer();
