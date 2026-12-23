@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Noël et Laponie</title>
+<title>STHLM-Laponie</title>
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B1D3A"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Laponie">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B1D3A"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="STHLM-Laponie">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{color-scheme:dark;--bg:#081a30;--bg2:#0B1D3A;--card:#10284a;--card2:#163257;--line:#25416a;--ink:#eef6fb;--soft:#b9cde0;--muted:#8A96A6;--aur:#46E5A0;--aur2:#0E9F6E;--teal:#138A99;--vio:#8f7cf0;--mag:#e06bbd;--gl:#8FDDFF;--cold:#1F7FC4;--acc:var(--aur)}
@@ -242,11 +242,30 @@ body.nocons nav.tabs{grid-template-columns:repeat(3,1fr)}body.nocons nav.tabs bu
 .seg button.on{background:var(--vio);color:#fff}
 .foot{margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}.foot p{margin:2px 0}.foot b{color:var(--soft)}
 .foot .btn{margin:8px 0}.lo{color:var(--soft)!important;margin:10px 0!important}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:700px){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));padding:14px 12px 16px;display:grid;justify-items:center;gap:2px;text-align:center;min-height:170px}
+.mini img{height:96px;width:auto;max-width:100%;object-fit:contain;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.mini b{font-size:18px}.mini small{color:var(--soft);font-size:13px}
+.husky-btn{display:flex;align-items:center;gap:8px}.husky-btn img{width:28px;height:28px;object-fit:contain}
+.hub{padding:24px 0}.hubh{display:flex;gap:14px;align-items:center;margin-bottom:14px}.hubh img{width:84px;height:84px;object-fit:contain;flex:none}
+.hubh h1{font-size:clamp(32px,7vw,44px);font-weight:800}.hubh p{margin:4px 0 0;color:var(--soft)}
+.rmap{position:relative;margin:0 auto;max-width:560px;border-radius:16px;overflow:hidden}
+.rmap img{width:100%}
+.hot{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);display:block}
+.hot i{position:absolute;inset:8px;border-radius:50%;border:2px solid var(--aur);box-shadow:0 0 0 4px rgba(70,229,160,.18);animation:pulse 2.4s infinite}
+.hot.add i{inset:15px;background:#fff;border-color:#fff}
+.hot span{position:absolute;left:40px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(70,229,160,0)}}
+.clist2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.clist2 a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;display:flex;justify-content:space-between;align-items:center;color:var(--ink);text-decoration:none}
+.clist2 a span{color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap;margin-left:8px}
+.wday{margin-top:8px;background:var(--card)}.wday summary b{color:var(--acc);margin-right:6px}
 
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#081a30 url(icon-512.png) center/cover}
 #lock::before{content:"";position:absolute;inset:0;background:rgba(8,26,48,.72)}
 #lockf{position:relative;display:grid;gap:12px;width:min(100%,340px);text-align:center}
-#lockf h1{font-size:44px;font-weight:800}#lockf p{margin:0;color:var(--soft)}</style>
+#lockf h1{font-size:38px;font-weight:800}#lockf p{margin:0;color:var(--soft)}</style>
 </head>
 <body>
 <main id="main"><p style="padding:40px 0">Chargement du programme…</p></main>
@@ -257,10 +276,10 @@ body.nocons nav.tabs{grid-template-columns:repeat(3,1fr)}body.nocons nav.tabs bu
  <button data-go="comptes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Comptes</button>
  <button data-go="contraintes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Contraintes</button>
 </nav>
-<div id="lock"><form id="lockf"><h1>Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
+<div id="lock"><form id="lockf"><h1>STHLM-Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='kVUO7e25hzgEymmQt4FHVQ==',I='9zwIUoQOzZ2rYjH3',IT=600000,BIN='app-6713754754.bin';
+const S='YUaNhKqt8r37MRA419+Q1A==',I='4w64nFb5Cyx3EaV7',IT=600000,BIN='app-d5070feb5d.bin';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   let r=await fetch(BIN,{cache:'no-cache'}).catch(()=>null);
