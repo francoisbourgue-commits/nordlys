@@ -206,7 +206,7 @@ body.nodefi nav.tabs{grid-template-columns:1fr}body.nodefi nav.tabs button:not([
 <div id="lock"><form id="lockf"><h1>Laponie</h1><p>Mot de passe du groupe</p><input id="pw" type="password" autocomplete="current-password" aria-label="Mot de passe"><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='mBdwJkkckuy6ejJIM++2Yw==',I='VRnOb2fD9UvOUbbi',IT=600000;
+const S='GSGNvNB0vAJRtzMSFS7h7Q==',I='qLyaUYQ9NY+iU9wm',IT=600000;
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   const ct=await (await fetch('app.bin',{cache:'no-cache'}).catch(()=>caches.match('app.bin'))).arrayBuffer();
@@ -220,7 +220,7 @@ async function derive(pw){
 }
 const f=document.getElementById('lockf'),m=document.getElementById('lockm');
 f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='Ouverture…';
-  try{const k=await derive(document.getElementById('pw').value.trim());await open(k);
+  try{const k=await derive(document.getElementById('pw').value.trim().normalize('NFC'));await open(k);
     try{localStorage.setItem('lap-key',JSON.stringify(await crypto.subtle.exportKey('jwk',k))+'|'+S)}catch(x){}
   }catch(x){m.textContent='Mot de passe incorrect.'}});
 (async()=>{try{const v=localStorage.getItem('lap-key');if(!v)return;const [j,s]=v.split('|');if(s!==S)return;
