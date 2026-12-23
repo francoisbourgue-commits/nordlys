@@ -268,6 +268,12 @@ body.nocons nav.tabs button[data-go=contraintes]{display:none}
 .qrcard h2{margin:0 0 2px}.qrcard svg{width:100%;max-width:300px;border-radius:22px;margin:12px auto;display:block;box-shadow:0 0 0 2px rgba(70,229,160,.35)}
 .qru{color:var(--gl);font-size:13px;word-break:break-all;margin:4px 0}.qrcard .btn{margin-top:12px;width:100%;justify-content:center;text-align:center}
 
+.mini.aur img{border-radius:22px;height:96px;width:96px;object-fit:cover}
+.minis .mini.aur:last-child:nth-child(odd){grid-column:1/-1}
+.aurb{display:flex;align-items:center;gap:14px;margin:14px 0;padding:10px 14px 10px 10px;border-radius:20px;border:1px solid rgba(143,124,240,.45);background:linear-gradient(120deg,rgba(143,124,240,.28),rgba(40,210,240,.16));color:var(--ink,#eaf4ff);text-decoration:none}
+.aurb img{width:56px;height:56px;border-radius:14px;flex:none}
+.aurb div{flex:1;display:grid}.aurb b{font-size:17px}.aurb small{color:var(--soft);font-size:13px}.aurb i{font-style:normal;font-size:26px;color:var(--gl)}
+
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#081a30 url(lock-bg.jpg) center/cover}
 #lock::before{content:"";position:absolute;inset:0;background:rgba(8,26,48,.72)}
 #lockf{position:relative;display:grid;gap:12px;width:min(100%,340px);text-align:center}
@@ -287,7 +293,7 @@ body.nocons nav.tabs button[data-go=contraintes]{display:none}
 <div id="lock"><form id="lockf"><h1>STHLM-Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='SGi5HTljvYi3vksAfCZACQ==',I='F/oHHwM/vrXRBfHw',IT=600000,BIN='app-5ae50435de.bin';
+const S='1X7iT1xLa+M6UfPKfnGEeg==',I='tkwFEbNWbPiDrtUQ',IT=600000,BIN='app-9d9d57c378.bin';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   let r=await fetch(BIN,{cache:'no-cache'}).catch(()=>null);
