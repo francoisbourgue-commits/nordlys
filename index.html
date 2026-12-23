@@ -260,10 +260,14 @@ body.nocons nav.tabs{grid-template-columns:repeat(3,1fr)}body.nocons nav.tabs bu
 <div id="lock"><form id="lockf"><h1>Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='2eyF6401OWOFL7nehQywRA==',I='fLaQRZ8R6iJa89tT',IT=600000,BIN='app-60430b9ba6.bin';
+const S='kVUO7e25hzgEymmQt4FHVQ==',I='9zwIUoQOzZ2rYjH3',IT=600000,BIN='app-6713754754.bin';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
-  const ct=await (await fetch(BIN,{cache:'no-cache'}).catch(()=>caches.match(BIN))).arrayBuffer();
+  let r=await fetch(BIN,{cache:'no-cache'}).catch(()=>null);
+  if(!r||!r.ok)r=await caches.match(BIN);
+  if(!r){if(!sessionStorage.getItem('lap-rl')){sessionStorage.setItem('lap-rl','1');location.replace(location.pathname+'?v='+Date.now()+location.hash);}throw new Error('maj');}
+  sessionStorage.removeItem('lap-rl');
+  const ct=await r.arrayBuffer();
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(I)},k,ct);
   document.getElementById('lock').remove();
   (0,eval)(new TextDecoder().decode(pt));
@@ -275,7 +279,7 @@ async function derive(pw){
 document.getElementById('pweye').onclick=e=>{const i=document.getElementById('pw');i.type=i.type==='password'?'text':'password';e.target.textContent=i.type==='password'?'Afficher':'Masquer'};
 const f=document.getElementById('lockf'),m=document.getElementById('lockm');
 f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='Ouverture…';
-  try{const v=document.getElementById('pw').value.trim();let k,ok=false;for(const c of [v.normalize('NFC'),v.normalize('NFD'),v]){try{k=await derive(c);await open(k);ok=true;break}catch(z){}}if(!ok)throw 0;
+  try{const v=document.getElementById('pw').value.trim();let k,ok=false;for(const c of [v.normalize('NFC'),v.normalize('NFD'),v]){try{k=await derive(c);await open(k);ok=true;break}catch(z){if(z&&z.message==='maj'){m.textContent='Mise à jour en cours : rechargez la page dans 2 minutes.';return}}}if(!ok)throw 0;
     try{localStorage.setItem('lap-key',JSON.stringify(await crypto.subtle.exportKey('jwk',k))+'|'+S)}catch(x){}
   }catch(x){m.textContent='Mot de passe incorrect. Touchez « Afficher » pour vérifier la saisie.'}});
 (async()=>{try{const v=localStorage.getItem('lap-key');if(!v)return;const [j,s]=v.split('|');if(s!==S)return;
