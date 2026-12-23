@@ -197,6 +197,31 @@ body.nodefi nav.tabs{grid-template-columns:1fr}body.nodefi nav.tabs button:not([
 .meteo{margin:0 18px 14px}.meteo h3{font-size:14px;color:var(--acc);margin-bottom:8px}.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);text-decoration:none}
 body.nocons nav.tabs{grid-template-columns:1fr 1fr}body.nocons nav.tabs button[data-go=contraintes]{display:none}body.nodefi.nocons nav.tabs{grid-template-columns:1fr}
 .navs{display:grid;gap:8px}.navs a{justify-content:flex-start;gap:10px}.navs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#06111f;display:grid;place-items:center;font-size:13px;flex:none}
+.hero.small{min-height:180px}.hero.small h1{font-size:clamp(38px,9vw,54px)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 18px 4px}
+.keys div{background:var(--card2);border-radius:10px;padding:8px}
+.keys span{display:block;font-size:12px;color:var(--muted);line-height:1.2}.keys b{font-size:14px;line-height:1.25;display:block}
+@media(max-width:420px){.keys{grid-template-columns:1fr 1fr}}
+.day .steps{padding:4px 18px 8px}
+.steps li{display:block;padding:0}
+.steps summary,.sline{display:grid;grid-template-columns:56px minmax(0,1fr) 16px;gap:8px;padding:11px 0;cursor:pointer;list-style:none;align-items:baseline}
+.sline{grid-template-columns:56px minmax(0,1fr)}
+.steps summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
+.steps summary::after{content:"+";color:var(--muted);font-weight:700}
+.steps details[open] summary::after{content:"−"}
+.steps details p{margin:-4px 0 10px 64px}
+.folds{padding:0 18px 8px;display:grid;gap:8px}
+.folds.big{padding:0;margin-top:18px}
+.fold{background:var(--card2);border-radius:12px}
+.folds.big .fold{background:var(--card)}
+.fold>summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:48px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(-135deg)}
+.folds.big .fold>summary{font-size:19px}
+.fb{padding:0 16px 14px}.fb p{margin:0 0 10px;color:var(--soft)}.fb h3{font-size:16px;color:var(--acc);margin:12px 0 6px}
+.fb ul{margin:0;padding-left:18px;color:var(--soft)}.fb li{margin-bottom:6px}
+.fb .stats{margin:0 0 6px}.fb .place{background:var(--card2)}
+.dnav{padding:8px 18px 18px}
 
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#081a30 url(icon-512.png) center/cover}
 #lock::before{content:"";position:absolute;inset:0;background:rgba(8,26,48,.72)}
@@ -214,7 +239,7 @@ body.nocons nav.tabs{grid-template-columns:1fr 1fr}body.nocons nav.tabs button[d
 <div id="lock"><form id="lockf"><h1>Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='Jg7VAhYJUk+KMFFBUqi4ug==',I='dyVQU750fh1P8Y/R',IT=600000;
+const S='lIdeYowLLOEDPH/2UMohEA==',I='JPCFPuWk9F4JbhGc',IT=600000;
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   const ct=await (await fetch('app.bin',{cache:'no-cache'}).catch(()=>caches.match('app.bin'))).arrayBuffer();
