@@ -234,7 +234,7 @@ body.nocons nav.tabs button[data-go=contraintes]{display:none}
 .bal{background:var(--card);border-radius:14px;padding:10px 14px}.brow{display:grid;grid-template-columns:86px minmax(0,1fr) 96px;gap:10px;align-items:center;padding:5px 0}
 .bbar{position:relative;height:10px;background:var(--card2);border-radius:99px}.bbar i{position:absolute;top:0;height:100%;border-radius:99px}.bbar i.pos{left:50%;background:var(--aur)}.bbar i.neg{right:50%;background:var(--mag)}
 .brow b{text-align:end;font-size:15px}.brow b.pos{color:var(--aur)}.brow b.neg{color:var(--mag)}
-.items{list-style:none;padding:0;margin:0;display:grid;gap:6px}.items li{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:6px}.items li{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center}
 .items small{display:block;color:var(--muted);font-size:13px}.items span{font-weight:700}.x{background:none;border:0;color:var(--muted);font-size:24px;width:40px;height:40px}
 .cset{margin-top:18px;background:var(--card)}textarea{width:100%;font:inherit;font-size:16px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
 .shares{display:grid;gap:6px}.shr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center}
@@ -274,6 +274,8 @@ body.nocons nav.tabs button[data-go=contraintes]{display:none}
 .aurb img{width:56px;height:56px;border-radius:14px;flex:none}
 .aurb div{flex:1;display:grid}.aurb b{font-size:17px}.aurb small{color:var(--soft);font-size:13px}.aurb i{font-style:normal;font-size:26px;color:var(--gl)}
 
+.cform.editing{box-shadow:0 0 0 2px var(--aur)}.x.ed{font-size:17px}.x.ed.on{color:var(--aur)}
+
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#081a30 url(lock-bg.jpg) center/cover}
 #lock::before{content:"";position:absolute;inset:0;background:rgba(8,26,48,.72)}
 #lockf{position:relative;display:grid;gap:12px;width:min(100%,340px);text-align:center}
@@ -293,7 +295,7 @@ body.nocons nav.tabs button[data-go=contraintes]{display:none}
 <div id="lock"><form id="lockf"><h1>STHLM-Laponie</h1><p>Mot de passe du groupe</p><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mot de passe"><button type="button" id="pweye" class="link">Afficher</button></div><button class="btn" style="justify-content:center">Entrer</button><p id="lockm" role="status"></p></form></div>
 <script>
 {
-const S='1X7iT1xLa+M6UfPKfnGEeg==',I='tkwFEbNWbPiDrtUQ',IT=600000,BIN='app-9d9d57c378.bin';
+const S='a97nx6LNurEKKi1XWRzRyg==',I='BfbK9P167NqDE9Wa',IT=600000,BIN='app-a085516fa0.bin';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(k){
   let r=await fetch(BIN,{cache:'no-cache'}).catch(()=>null);
