@@ -1,5 +1,5 @@
-const V = 'laponie-1c5a9bde9c';
-const FILES = ['./', 'index.html', 'app-1c5a9bde9c.bin', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lock-bg.jpg'];
+const V = 'laponie-f27e36a30c';
+const FILES = ['./', 'index.html', 'app-f27e36a30c.bin', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lock-bg.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
